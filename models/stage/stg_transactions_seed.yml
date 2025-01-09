@@ -1,0 +1,75 @@
+version: 2
+
+models:
+  - name: stg_transactions_seed
+    description: 'a stage model to celan the transactions seed table'
+    config:
+      materialized: table
+      tags: "transactions"
+    tests:
+      - unique:
+          column_name: "id || '-' || bid_id"
+
+      - not_null:
+          column_name: "id || '-' || bid_id"
+
+
+    columns:
+      - name: id
+        description: '{{ doc("col_transaction_id") }}'
+
+      - name: bid_id
+        description: '{{ doc("col_bid_id") }}'
+
+      - name: state
+        description: '{{ doc("col_transaction_state") }}'
+        tests:
+          - accepted_values:
+              values: ['bid_accepted', 'pending_approval', 
+               'approval_declined', 'expired', 'closed_paid', 'cancelled']
+
+      - name: transfer_method
+        description: '{{ doc("col_transfer_method") }}'
+        tests:
+          - accepted_values:
+              values: ['unknown', 'forward_contract', 'direct']
+
+      - name: inserted_at
+        description: '{{ doc("col_inserted_at") }}'
+        tests:
+          - not_null
+
+      - name: company_id
+        description: '{{ doc("col_company_id") }}'
+        tests:
+          - not_null:
+              config:
+                where: "id is not null"
+                severity: warn
+
+      - name: num_shares
+        description: '{{ doc("col_num_shares") }}'
+        tests:
+          - is_positive:
+              config:
+                severity: error
+                error_if: ">20"
+                warn_if: ">0"
+
+      - name: price_per_share
+        description: '{{ doc("col_price_per_share") }}'
+        tests:
+          - is_positive:
+              config:
+                severity: error
+                error_if: ">20"
+                warn_if: ">0"
+
+      - name: gross_proceeds
+        description: '{{ doc("col_gross_proceeds") }}'
+        tests:
+          - is_positive:
+              config:
+                severity: error
+                error_if: ">20"
+                warn_if: ">0"

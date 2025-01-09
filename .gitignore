@@ -6,3 +6,4 @@ logs/
 venv/
 dbt.duckdb
 .user.yml
+.sqlfluff

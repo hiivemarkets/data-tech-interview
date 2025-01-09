@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: fct_transaction_metrics
+    description: '{{ doc("fct_transaction_metrics") }}'
+    config:
+      materialized: view
+      tags: "transactions"
+
+    columns:
+      - name: transaction_id
+        description: '{{ doc("col_transaction_id") }}'
+
+      - name: bid_id
+        description: '{{ doc("col_bid_id") }}'
+
+      - name: state
+        description: '{{ doc("col_transaction_state") }}'
+
+      - name: transaction_close_at
+        description: '{{ doc("col_transaction_close_at") }}'
+
+      - name: transaction_duration_hours
+        description: '{{ doc("col_transaction_duration_hours") }}'
+
+      - name: transfer_method
+        description: '{{ doc("col_transfer_method") }}'
+
+      - name: inserted_at
+        description: '{{ doc("col_inserted_at") }}'
+
+      - name: company_id
+        description: '{{ doc("col_company_id") }}'
+
+      - name: num_shares
+        description: '{{ doc("col_num_shares") }}'
+
+      - name: price_per_share
+        description: '{{ doc("col_price_per_share") }}'
+
+      - name: gross_proceeds
+        description: '{{ doc("col_gross_proceeds") }}'

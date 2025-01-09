@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: dim_transaction_transitions
+    description: '{{ doc("dim_transaction_transitions") }}'
+    config:
+      materialized: table
+      tags: "transactions"
+    tests:
+      - equal_rowcount:
+          compare_model: ref('stg_transactions_seed')
+          config:
+            severity: warn
+
+    columns:
+      - name: transaction_id
+        description: '{{ doc("col_transaction_id") }}'
+        tests:
+          - relationships:
+              to: ref('stg_transactions_seed')
+              field: id
+              config:
+                severity: warn
+
+      - name: transaction_open_at
+        description: '{{ doc("col_transaction_open_at") }}'
+
+      - name: transaction_close_at
+        description: '{{ doc("col_transaction_close_at") }}'
+
+      - name: transaction_duration_hours
+        description: '{{ doc("col_transaction_duration_hours") }}'
+        tests:
+          - is_positive:
+              config:
+                severity: error
+                error_if: ">20"
+                warn_if: ">0"
+
