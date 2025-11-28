@@ -65,4 +65,4 @@ SELECT
        ELSE 'Standard'
    END AS customer_type
 FROM customer_data
-ORDER BY customer_data.total_spent DESC;
+ORDER BY customer_data.total_spent DESC
