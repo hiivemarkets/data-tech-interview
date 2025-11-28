@@ -1,0 +1,74 @@
+version: 2
+
+models:
+
+  - name: stg_transactions
+    description: "Standardizes raw transaction records."
+    columns:
+      - name: transaction_id
+        description: "Unique identifier for each transaction."
+        tests:
+          - not_null
+          - unique
+
+      - name: current_state
+        description: "Current state of the transaction."
+        tests:
+          - not_null
+          - accepted_values:
+              values:
+                - cancelled
+                - pending_approval
+                - expired
+                - bid_accepted
+                - closed_paid
+                - approval_declined
+
+      - name: transfer_method
+        description: "Method used for transferring the asset."
+        tests:
+          - not_null
+
+      - name: gross_proceeds
+        description: "Total monetary value of the transaction."
+        tests:
+          - not_null
+
+
+  - name: stg_transaction_transition
+    description: "Raw state transition events for each transaction."
+    columns:
+      - name: transition_id
+        description: "Unique identifier for each state transition event."
+        tests:
+          - not_null
+          - unique
+
+      - name: transaction_id
+        description: "ID of the transaction associated with this transition."
+        tests:
+          - not_null
+
+      - name: new_state
+        description: "The state transitioned into."
+        tests:
+          - not_null
+
+      - name: transitioned_at
+        description: "Timestamp when the transition occurred."
+        tests:
+          - not_null
+
+
+  - name: stg_transaction_termination_reason
+    description: "Raw termination reasons associated with transactions."
+    columns:
+      - name: transaction_id
+        description: "ID of transaction associated with this termination reason."
+        tests:
+          - not_null
+
+      - name: termination_reason
+        description: "Reason a transaction was terminated."
+        tests:
+          - not_null

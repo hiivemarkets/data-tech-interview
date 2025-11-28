@@ -1,0 +1,25 @@
+version: 2
+
+sources:
+  - name: hiive_raw
+    schema: main
+    description: "Raw data  for Hiive transactions"
+    
+    tables:
+      - name: transactions_seed
+        description: "Core transaction record data."
+        loaded_at_field: _FIVETRAN_SYNCED
+        columns:
+          - name: ID
+            description: "Raw transaction primary key."
+      - name: transaction_transitions_seed
+        description: "Event log for transaction state changes."
+        loaded_at_field: _FIVETRAN_SYNCED
+        columns:
+          - name: ID
+            description: "Raw transition event primary key."
+      - name: transaction_termination_reasons_seed
+        description: "Termination reasons associated with transactions."
+        columns:
+          - name: TRANSACTION_ID
+            description: "Foreign key to the transactions table."

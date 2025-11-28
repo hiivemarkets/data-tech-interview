@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: fct_transactions
+    description: "The final, atomic transaction fact table containing calculated metrics and enriched dimensions. This provides the core dataset for Hiive Execution team analysis at the transaction grain."
+    config:
+      tags: ['marts', 'transactions']
+      
+    columns:
+      - name: transaction_id
+        description: "Primary key for the fact table (1 row per transaction)."
+        tests:
+          - unique
+          - not_null
+          
+      - name: opened_at
+        description: "Transaction open timestamp."
+        
+      - name: closed_at
+        description: "Transaction close timestamp."
+        
+      - name: open_duration_seconds
+        description: "Time in seconds the transaction was open."
+        
+      - name: gross_proceeds
+        description: "Transaction financial value."
+        
+      - name: main_termination_reason
+        description: "The primary termination reason, derived using a business logic ."
+        
+      - name: termination_reasons_array
+        description: "An array of all termination reasons associated with the transaction."
+        
+      - name: transfer_method
+        description: "The method of transfer"
+        
+      - name: final_state
+        description: "The state of the transaction at the time of the latest data pull."
+
+      - name: is_currently_open_flag
+        description: "Boolean flag indicating if the transaction is currently considered 'open' by business logic."

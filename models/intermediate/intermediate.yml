@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: int_transactions_metrics
+    description: "Calculated transaction metrics, including closing time and open duration, derived from joining core transaction data."
+    config:
+      tags: ['intermediate', 'transactions']
+    
+    # Custom test to ensure the calculated duration
+    tests:
+      - dbt_utils.expression_is_true:
+          name: check_positive_duration_or_null
+          expression: "open_duration_seconds >= 0 OR open_duration_seconds IS NULL"
+          config:
+            severity: error
+    
+    columns:
+      - name: transaction_id
+        description: "The unique identifier for the transaction (Primary Key)."
+        tests:
+          - unique
+          - not_null
+
+      - name: opened_at
+        description: "Timestamp when the transaction was first created/opened."
+        tests:
+          - not_null
+      
+      - name: closed_at
+        description: "The earliest timestamp when the transaction reached a final, closed state ('cancelled', 'expired', 'closed_paid', 'approval_declined')"
+        
+      - name: open_duration_seconds
+        description: "The calculated duration (in seconds) that the transaction was open."
+        
+      - name: gross_proceeds
+        description: "The gross financial value of the transaction."
+        tests:
+          - not_null
+          
+      - name: transfer_method
+        description: "The method used for transferring the transaction (e.g., direct)"
+        
+      - name: termination_reason
+        description: "The reason a transaction was terminated (e.g., Seller Backed Out, Transferability Issues)"
+        
+      - name: final_state
+        description: "The state of the transaction at the time of the latest data pull (e.g., cancelled, pending_approval)."
+        
+      - name: is_currently_open_flag
+        description: "Boolean flag  indicating if the transaction is still 'open' based on the business definition."

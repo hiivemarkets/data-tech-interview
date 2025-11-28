@@ -13,3 +13,18 @@ snapshot-paths: ["snapshots"]
 clean-targets:
   - "target"
   - "dbt_packages"
+
+models:
+  dbt_hiive:
+
+    staging:
+      +tags: ["staging"]
+      +materialized: view
+
+    intermediate:
+      +tags: ["intermediate"]
+      +materialized: view
+
+    marts:
+      +tags: ["marts"]
+      +materialized: table
