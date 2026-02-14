@@ -8,7 +8,7 @@ raw_customers AS (
        email_address,
        phone_number,
        created_at AS signup_date
-   FROM raw.database.orders
+   FROM {{ source('raw', 'orders') }}
    -- Select all customers regardless of status or signup date for simplicity
 ),
 
